@@ -1,0 +1,262 @@
+# Proyek Visualisasi Data dan Informasi - SDG 4
+# Visualisasi Boxplot dan Scatter Plot
+
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(ggrepel)
+
+# Membaca data
+file_apm <- "C:/Users/USER/Downloads/Angka Partisipasi Murni (APM) Menurut Provinsi dan Jenjang Pendidikan, 2025.csv"
+file_rls <- "C:/Users/USER/Downloads/Rata-Rata Lama Sekolah Penduduk Umur 15 Tahun ke Atas Menurut Provinsi, 2025.xlsx"
+
+apm <- read.csv(file_apm, skip = 4, header = FALSE)
+names(apm) <- c("provinsi", "SD", "SMP", "SM")
+
+rls <- read_excel(file_rls, skip = 3,
+                  col_names = c("provinsi", "RLS"))
+rls$RLS <- as.numeric(rls$RLS)
+
+# Membersihkan nama provinsi
+apm$provinsi <- toupper(trimws(apm$provinsi))
+rls$provinsi <- toupper(trimws(rls$provinsi))
+
+# Memisahkan data nasional dan provinsi
+nasional <- apm %>% filter(provinsi == "INDONESIA")
+apm <- apm %>% filter(provinsi != "INDONESIA")
+rls <- rls %>% filter(provinsi != "INDONESIA")
+
+# Menggabungkan data
+dat <- inner_join(apm, rls, by = "provinsi")
+
+dat <- dat %>%
+  mutate(
+    label = tools::toTitleCase(tolower(provinsi)),
+    wilayah = ifelse(grepl("^PAPUA", provinsi),
+                     "Wilayah Papua", "Provinsi lainnya")
+  )
+
+# Mengubah data menjadi format panjang
+dat_long <- dat %>%
+  pivot_longer(
+    cols = c(SD, SMP, SM),
+    names_to = "jenjang",
+    values_to = "APM"
+  )
+
+dat_long$jenjang <- factor(
+  dat_long$jenjang,
+  levels = c("SD", "SMP", "SM"),
+  labels = c("SD/sederajat", "SMP/sederajat",
+             "SM/sederajat")
+)
+
+# Menentukan outlier
+dat_long <- dat_long %>%
+  group_by(jenjang) %>%
+  mutate(
+    batas_bawah = quantile(APM, 0.25) - 1.5 * IQR(APM),
+    batas_atas = quantile(APM, 0.75) + 1.5 * IQR(APM),
+    outlier = APM < batas_bawah | APM > batas_atas
+  ) %>%
+  ungroup()
+
+# Statistik deskriptif
+ringkas <- dat_long %>%
+  group_by(jenjang) %>%
+  summarise(
+    jumlah = n(),
+    rata_rata = mean(APM),
+    median = median(APM),
+    simpangan_baku = sd(APM),
+    minimum = min(APM),
+    maksimum = max(APM),
+    .groups = "drop"
+  )
+
+print(ringkas)
+
+# Warna grafik
+warna <- c(
+  "SD/sederajat" = "#0072B2",
+  "SMP/sederajat" = "#E69F00",
+  "SM/sederajat" = "#009E73"
+)
+
+# Menyiapkan data nasional
+apm_nasional <- nasional %>%
+  pivot_longer(
+    cols = c(SD, SMP, SM),
+    names_to = "jenjang",
+    values_to = "APM"
+  )
+
+apm_nasional$jenjang <- factor(
+  apm_nasional$jenjang,
+  levels = c("SD", "SMP", "SM"),
+  labels = levels(dat_long$jenjang)
+)
+
+# Membuat boxplot
+p_box <- ggplot(dat_long,
+                aes(x = jenjang, y = APM, fill = jenjang)) +
+  geom_boxplot(width = 0.55, alpha = 0.6,
+               outlier.shape = NA) +
+  geom_jitter(aes(colour = outlier),
+              width = 0.12, size = 2, alpha = 0.8) +
+  scale_colour_manual(
+    values = c("FALSE" = "grey45", "TRUE" = "#D55E00"),
+    guide = "none"
+  ) +
+  geom_text_repel(
+    data = filter(dat_long, outlier),
+    aes(label = label),
+    colour = "#D55E00",
+    size = 3.5,
+    max.overlaps = Inf
+  ) +
+  geom_point(
+    data = apm_nasional,
+    aes(x = jenjang, y = APM),
+    inherit.aes = FALSE,
+    shape = 18,
+    size = 5,
+    colour = "black"
+  ) +
+  scale_fill_manual(values = warna, guide = "none") +
+  scale_y_continuous(
+    limits = c(30, 100),
+    breaks = seq(30, 100, 10)
+  ) +
+  labs(
+    title = "Partisipasi Sekolah Menurun di Jenjang yang Lebih Tinggi",
+    subtitle = "Sebaran APM 38 provinsi menurut jenjang pendidikan, 2025",
+    x = "Jenjang pendidikan",
+    y = "Angka Partisipasi Murni (%)",
+    caption = paste(
+      "Titik oranye menunjukkan outlier.",
+      "Belah ketupat hitam menunjukkan angka nasional.",
+      "Sumber: BPS, 2025.",
+      sep = "\n"
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    legend.position = "none",
+    panel.grid.minor = element_blank()
+  )
+
+print(p_box)
+
+# Menyimpan boxplot
+dir.create("output", showWarnings = FALSE)
+
+ggsave(
+  "output/boxplot_apm_jenjang.png",
+  p_box,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+# Menghitung korelasi
+r_pearson <- cor(dat$RLS, dat$SM, method = "pearson")
+r_spearman <- cor(dat$RLS, dat$SM, method = "spearman")
+
+cat("Korelasi Pearson:", r_pearson, "\n")
+cat("Korelasi Spearman:", r_spearman, "\n")
+
+# Memilih provinsi yang diberi label
+label_sel <- dat %>%
+  filter(
+    wilayah == "Wilayah Papua" |
+      RLS >= sort(RLS, decreasing = TRUE)[3]
+  )
+
+teks_r <- paste0(
+  "Pearson r = ", round(r_pearson, 2),
+  "\nSpearman rho = ", round(r_spearman, 2),
+  "\nn = ", nrow(dat), " provinsi"
+)
+
+# Membuat scatter plot
+p_sc <- ggplot(dat, aes(x = RLS, y = SM)) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    colour = "grey30",
+    fill = "grey80"
+  ) +
+  geom_point(aes(colour = wilayah), size = 3) +
+  geom_text_repel(
+    data = label_sel,
+    aes(label = label, colour = wilayah),
+    size = 3.5,
+    show.legend = FALSE,
+    max.overlaps = Inf
+  ) +
+  annotate(
+    "text",
+    x = min(dat$RLS),
+    y = max(dat$SM),
+    label = teks_r,
+    hjust = 0,
+    vjust = 1,
+    size = 4
+  ) +
+  scale_colour_manual(
+    values = c(
+      "Wilayah Papua" = "#D55E00",
+      "Provinsi lainnya" = "#0072B2"
+    ),
+    name = NULL
+  ) +
+  labs(
+    title = "Semakin Lama Bersekolah, Semakin Tinggi Partisipasi SM",
+    subtitle = "Hubungan RLS dan APM SM menurut provinsi, 2025",
+    x = "Rata-rata lama sekolah (tahun)",
+    y = "APM SM/sederajat (%)",
+    caption = paste(
+      "Garis menunjukkan regresi linear sederhana.",
+      "Pita menunjukkan interval kepercayaan 95%.",
+      "Sumber: BPS, 2025.",
+      sep = "\n"
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  )
+
+print(p_sc)
+
+# Menyimpan scatter plot
+ggsave(
+  "output/scatter_rls_apm_sm.png",
+  p_sc,
+  width = 8,
+  height = 6,
+  dpi = 300
+)
+
+# Menampilkan outlier
+outlier_apm <- dat_long %>%
+  filter(outlier) %>%
+  select(jenjang, provinsi, APM)
+
+print(outlier_apm)
+
+# Uji korelasi seluruh provinsi
+cor.test(dat$RLS, dat$SM)
+
+# Uji korelasi tanpa Papua Tengah dan Papua Pegunungan
+dat2 <- dat %>%
+  filter(
+    !provinsi %in% c("PAPUA TENGAH", "PAPUA PEGUNUNGAN")
+  )
+
+cor.test(dat2$RLS, dat2$SM)
