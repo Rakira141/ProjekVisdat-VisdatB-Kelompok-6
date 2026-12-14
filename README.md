@@ -58,9 +58,8 @@ Visualisasi data dilakukan menggunakan bahasa pemrograman R dengan mempertimbang
 Jenis visualisasi yang digunakan meliputi:
 
 1. **Bar Chart**, digunakan untuk membandingkan nilai Angka Partisipasi Murni antarprovinsi dan jenjang pendidikan.
-2. **Boxplot**, digunakan untuk menggambarkan distribusi, variasi, dan karakteristik sebaran indikator pendidikan antarprovinsi.
-3. **Scatter Plot**, digunakan untuk mengeksplorasi pola hubungan antara indikator partisipasi pendidikan dan rata-rata lama sekolah.
-4. **Heatmap**, digunakan untuk menyajikan perbandingan capaian indikator pendidikan antarprovinsi melalui representasi warna.
+2. **Scatter Plot**, digunakan untuk mengeksplorasi pola hubungan antara indikator partisipasi pendidikan dan rata-rata lama sekolah.
+3. **Heatmap**, digunakan untuk menyajikan perbandingan capaian indikator pendidikan antarprovinsi melalui representasi warna.
 
 Setiap visualisasi dilengkapi dengan judul, label, informasi yang relevan, serta interpretasi untuk menjelaskan pola dan temuan yang diperoleh dari data.
 
