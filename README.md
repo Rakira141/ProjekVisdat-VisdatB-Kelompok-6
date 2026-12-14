@@ -104,19 +104,21 @@ ProjekVisdat-VisdatB-Kelompok-6/
 ### Deskripsi Direktori
 
 - **Lampiran 1/**  
-  Berisi dokumentasi lampiran pertama yang berkaitan dengan kelengkapan proyek.
-
+  Berisi dokumentasi yang berkaitan dengan poster infografis, laporan akhir dalam format PDF, 
+  file kode R (.R atau .Rmd) yang berisi pengolahan data, analisis statistik, dan pembuatan seluruh visualisasi 
+  serta dapat dijalankan ulang, dataset yang digunakan, slide presentasi
+  
 - **Lampiran 2/**  
-  Berisi dokumentasi lampiran kedua sebagai bagian dari kelengkapan laporan proyek.
+  Berisi dokumentasi dokumentasi penggunan AI
 
 - **Lampiran 3/**  
-  Berisi dokumentasi lampiran ketiga yang mendukung penyajian dan pertanggungjawaban hasil proyek.
+  Berisi dokumentasi pembagian dan kontribusi tugas
 
 - **PPT/**  
   Berisi materi presentasi proyek Visualisasi Data dan Informasi.
 
 - **VISUALISASI/**  
-  Berisi file yang berkaitan dengan proses dan hasil visualisasi data yang dikembangkan dalam proyek.
+  Berisi file yang berkaitan hasil visualisasi data yang dikembangkan dalam proyek.
 
 - **README.md**  
   Berisi dokumentasi umum proyek, meliputi deskripsi, tujuan, sumber data, metode visualisasi, analisis, serta informasi mengenai repositori.
