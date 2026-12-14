@@ -83,28 +83,44 @@ Perangkat lunak dan teknologi yang digunakan dalam pelaksanaan proyek meliputi:
 
 ## 7. Struktur Repositori
 
-Repositori ini disusun untuk mendokumentasikan seluruh tahapan dan luaran proyek secara sistematis.
+Repositori proyek ini disusun untuk menyimpan dokumentasi, data visualisasi, serta berbagai luaran proyek Visualisasi Data dan Informasi. Struktur repositori terdiri atas beberapa direktori dan file sebagai berikut.
 
 ```text
 ProjekVisdat-VisdatB-Kelompok-6/
 │
-├── README.md
-├── dataset/
-│   ├── APM_Provinsi_2025.csv
-│   └── RLS_Provinsi_2025.xlsx
+├── Lampiran 1/
 │
-├── code/
-│   └── visualisasi_sdg4.R
+├── Lampiran 2/
 │
-├── poster/
-│   └── poster_sdg4.pdf
+├── Lampiran 3/
 │
-├── laporan/
-│   └── laporan_proyek.pdf
+├── PPT/
 │
-└── presentasi/
-    └── presentasi_proyek.pdf
+├── VISUALISASI/
+│
+└── README.md
 ```
+
+### Deskripsi Direktori
+
+- **Lampiran 1/**  
+  Berisi dokumentasi lampiran pertama yang berkaitan dengan kelengkapan proyek.
+
+- **Lampiran 2/**  
+  Berisi dokumentasi lampiran kedua sebagai bagian dari kelengkapan laporan proyek.
+
+- **Lampiran 3/**  
+  Berisi dokumentasi lampiran ketiga yang mendukung penyajian dan pertanggungjawaban hasil proyek.
+
+- **PPT/**  
+  Berisi materi presentasi proyek Visualisasi Data dan Informasi.
+
+- **VISUALISASI/**  
+  Berisi file yang berkaitan dengan proses dan hasil visualisasi data yang dikembangkan dalam proyek.
+
+- **README.md**  
+  Berisi dokumentasi umum proyek, meliputi deskripsi, tujuan, sumber data, metode visualisasi, analisis, serta informasi mengenai repositori.
+
 
 Struktur direktori tersebut dapat disesuaikan dengan penamaan dan susunan file yang terdapat pada repositori.
 
