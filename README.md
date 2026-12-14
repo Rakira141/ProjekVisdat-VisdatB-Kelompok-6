@@ -79,7 +79,7 @@ Perangkat lunak dan teknologi yang digunakan dalam pelaksanaan proyek meliputi:
 - RStudio: Lingkungan pengembangan dan eksekusi kode R.
 - Microsoft Excel: Pemeriksaan dan pengelolaan dataset.
 - GitHub: Penyimpanan kode, dataset, dokumentasi, dan luaran proyek.
-- PowerPoint atau Canva: Penyusunan poster infografis dan materi presentasi.
+- Canva: Penyusunan poster infografis dan materi presentasi.
 
 ## 7. Struktur Repositori
 
@@ -152,7 +152,7 @@ Dokumentasi penggunaan AI disertakan dalam laporan sesuai dengan ketentuan proye
 ## 11. Identitas Proyek
 
 - Mata Kuliah: Visualisasi Data dan Informasi
-- Topik: SDG 4 – Pendidikan Berkualitas
+- Topik: SDG 4 (Pendidikan Berkualitas)
 - Program Studi: Statistika
 - Fakultas: Matematika dan Ilmu Pengetahuan Alam
 - Universitas: Universitas Jenderal Soedirman
